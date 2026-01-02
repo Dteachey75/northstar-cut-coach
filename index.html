@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NorthStar Cut Coach</title>
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>NorthStar Cut Coach</h1>
+      <div class="sub">Simple tracking + AI-ready summaries (Garmin-friendly)</div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" data-tab="today" role="tab" aria-selected="true">Today</button>
+      <button class="tab" data-tab="training" role="tab" aria-selected="false">Training</button>
+      <button class="tab" data-tab="weekly" role="tab" aria-selected="false">Weekly</button>
+      <button class="tab" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TODAY -->
+    <section id="tab-today" class="panel active" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2>Daily Check-in</h2>
+          <p class="hint">Log the minimum. The app creates an AI summary automatically.</p>
+
+          <form id="dailyForm" autocomplete="off">
+            <div class="row">
+              <label>Date</label>
+              <input type="date" id="date" required />
+            </div>
+
+            <div class="row two">
+              <div>
+                <label>Weight (lb)</label>
+                <input type="number" step="0.1" id="weight" placeholder="e.g., 228.4" />
+              </div>
+              <div>
+                <label>Waist (in) (optional)</label>
+                <input type="number" step="0.1" id="waist" placeholder="e.g., 40.5" />
+              </div>
+            </div>
+
+            <div class="row two">
+              <div>
+                <label>Steps</label>
+                <input type="number" id="steps" placeholder="e.g., 10500" />
+              </div>
+              <div>
+                <label>Sleep (hours)</label>
+                <input type="number" step="0.1" id="sleepHours" placeholder="e.g., 7.2" />
+              </div>
+            </div>
+
+            <div class="row three">
+              <div>
+                <label>Resting HR</label>
+                <input type="number" id="rhr" placeholder="e.g., 56" />
+              </div>
+              <div>
+                <label>Body Battery</label>
+                <input type="number" id="bodyBattery" placeholder="0–100" min="0" max="100" />
+              </div>
+              <div>
+                <label>Stress (avg)</label>
+                <input type="number" id="stress" placeholder="0–100" min="0" max="100" />
+              </div>
+            </div>
+
+            <div class="row">
+              <label>Training today</label>
+              <div class="chip-row" id="trainingChips">
+                <button type="button" class="chip" data-val="Strength A">Strength A</button>
+                <button type="button" class="chip" data-val="Strength B">Strength B</button>
+                <button type="button" class="chip" data-val="Strength C">Strength C</button>
+                <button type="button" class="chip" data-val="Gravel Z2">Gravel Z2</button>
+                <button type="button" class="chip" data-val="Gravel Intervals">Gravel Intervals</button>
+                <button type="button" class="chip" data-val="Trail Run">Trail Run</button>
+                <button type="button" class="chip" data-val="Hike">Hike</button>
+                <button type="button" class="chip" data-val="Walk">Walk</button>
+                <button type="button" class="chip" data-val="Rest">Rest</button>
+              </div>
+              <input type="hidden" id="training" />
+              <div class="small">Tap to select. You can select multiple.</div>
+            </div>
+
+            <div class="row two">
+              <div class="toggles">
+                <label class="toggle">
+                  <input type="checkbox" id="proteinHit" />
+                  <span>Protein target hit</span>
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="alcohol" />
+                  <span>Alcohol</span>
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="travel" />
+                  <span>Travel / Conference</span>
+                </label>
+              </div>
+              <div>
+                <label>Hunger (1–10)</label>
+                <input type="number" id="hunger" min="1" max="10" placeholder="e.g., 4" />
+              </div>
+            </div>
+
+            <div class="row">
+              <label>Notes</label>
+              <textarea id="notes" rows="3" placeholder="Soreness, cravings, schedule chaos, etc."></textarea>
+            </div>
+
+            <div class="row actions">
+              <button class="primary" type="submit">Save Check-in</button>
+              <button class="secondary" type="button" id="loadToday">Load today</button>
+              <button class="secondary" type="button" id="clearForm">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>AI Summary (copy/paste)</h2>
+          <p class="hint">Use this with ChatGPT to get adjustments.</p>
+          <pre id="aiDaily" class="pre"></pre>
+          <div class="row actions">
+            <button class="secondary" id="copyDaily">Copy</button>
+            <button class="secondary" id="recommend">Generate recommendations</button>
+          </div>
+          <div id="recBox" class="recBox hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section id="tab-training" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2>Workouts</h2>
+          <p class="hint">Choose YMCA or Home. Tap a workout to see details.</p>
+
+          <div class="row two">
+            <div>
+              <label>Location</label>
+              <select id="location">
+                <option value="ymca">YMCA</option>
+                <option value="home">Home Gym</option>
+              </select>
+            </div>
+            <div>
+              <label>Phase</label>
+              <select id="phase">
+                <option value="w1-2">Weeks 1–2 (Aggressive)</option>
+                <option value="w3-6">Weeks 3–6 (Engine)</option>
+                <option value="w7-10">Weeks 7–10 (Recomp)</option>
+                <option value="w11-12">Weeks 11–12 (Finish)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="workout-list">
+            <button class="workout-btn" data-wk="A">Workout A</button>
+            <button class="workout-btn" data-wk="B">Workout B</button>
+            <button class="workout-btn" data-wk="C">Workout C</button>
+            <button class="workout-btn" data-wk="Z2">Gravel Zone 2</button>
+            <button class="workout-btn" data-wk="INT">Gravel Intervals</button>
+            <button class="workout-btn" data-wk="WALK">Walking / Hike</button>
+            <button class="workout-btn" data-wk="RUN">Trail Run</button>
+            <button class="workout-btn" data-wk="WARM">Warm-up + Mobility</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Workout Details</h2>
+          <div id="workoutDetails" class="details"></div>
+          <div class="row actions">
+            <button class="secondary" id="copyWorkout">Copy workout</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEKLY -->
+    <section id="tab-weekly" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2>Weekly Dashboard</h2>
+          <p class="hint">Select an end date (usually Sunday). The app computes the last 7 days.</p>
+
+          <div class="row two">
+            <div>
+              <label>Week ending</label>
+              <input type="date" id="weekEnding" />
+            </div>
+            <div>
+              <label>Target phase</label>
+              <select id="weekPhase">
+                <option value="w1-2">Weeks 1–2</option>
+                <option value="w3-6">Weeks 3–6</option>
+                <option value="w7-10">Weeks 7–10</option>
+                <option value="w11-12">Weeks 11–12</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kpis" id="kpis"></div>
+
+          <div class="row actions">
+            <button class="primary" id="computeWeek">Compute week</button>
+            <button class="secondary" id="copyWeekly">Copy AI weekly summary</button>
+            <button class="secondary" id="exportCsv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>AI Weekly Summary (copy/paste)</h2>
+          <pre id="aiWeekly" class="pre"></pre>
+          <div class="row actions">
+            <button class="secondary" id="recommendWeek">Generate recommendations</button>
+          </div>
+          <div id="recWeekBox" class="recBox hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="panel" role="tabpanel">
+      <div class="grid">
+        <div class="card">
+          <h2>Targets</h2>
+          <p class="hint">Defaults are tuned for an aggressive 12-week cut. Adjust anytime.</p>
+
+          <div class="row two">
+            <div>
+              <label>Protein target (g/day)</label>
+              <input type="number" id="targetProtein" />
+            </div>
+            <div>
+              <label>Steps target</label>
+              <input type="number" id="targetSteps" />
+            </div>
+          </div>
+
+          <div class="row two">
+            <div>
+              <label>Calories (non-ride days)</label>
+              <input type="number" id="targetCalsLow" />
+            </div>
+            <div>
+              <label>Calories (ride/training days)</label>
+              <input type="number" id="targetCalsHigh" />
+            </div>
+          </div>
+
+          <div class="row two">
+            <div>
+              <label>Carb mode (Weeks 1–2)</label>
+              <select id="carbMode">
+                <option value="very-low">Very low (veg + berries)</option>
+                <option value="low">Low (adds small starch post-workout)</option>
+              </select>
+            </div>
+            <div>
+              <label>Conference week</label>
+              <input type="text" id="confWeek" placeholder="e.g., Week 2 (Jan 14)" />
+            </div>
+          </div>
+
+          <div class="row actions">
+            <button class="primary" id="saveSettings">Save settings</button>
+            <button class="secondary" id="resetSettings">Reset defaults</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Data</h2>
+          <p class="hint">Everything stays on your device (localStorage). Export anytime.</p>
+
+          <div class="row actions">
+            <button class="secondary" id="exportJson">Export JSON backup</button>
+            <label class="file">
+              Import JSON
+              <input type="file" id="importJson" accept="application/json" />
+            </label>
+            <button class="danger" id="wipeData">Wipe all data</button>
+          </div>
+
+          <div class="small">
+            Garmin tip: In Garmin Connect, you can view stats like Steps, Sleep, RHR, Stress, Body Battery, and Training Load.
+            For now, enter the key numbers you care about. (Garmin API integration would require a separate OAuth setup.)
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Offline-ready PWA • No account needed • Your data stays local</span>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+    }
+  </script>
+</body>
+</html>

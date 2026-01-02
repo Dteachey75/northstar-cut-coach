@@ -1,0 +1,106 @@
+/* Minimal, fast, readable UI */
+:root{
+  --bg:#0c0c0f;
+  --card:#14141a;
+  --muted:#9aa0a6;
+  --text:#f2f2f2;
+  --line:#2a2a34;
+  --primary:#2dd4bf;
+  --danger:#ff5a5f;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius:14px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans)}
+a{color:var(--primary)}
+.container{max-width:1100px;margin:0 auto;padding:18px}
+.app-header{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg, rgba(12,12,15,.98), rgba(12,12,15,.88));
+  border-bottom:1px solid var(--line);
+  padding:14px 18px;
+  display:flex;gap:14px;align-items:flex-end;justify-content:space-between;
+}
+h1{margin:0;font-size:18px;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  border:1px solid var(--line);
+  background:transparent;color:var(--text);
+  padding:8px 10px;border-radius:999px;cursor:pointer;font-size:13px;
+}
+.tab.active{border-color:rgba(45,212,191,.7);background:rgba(45,212,191,.12)}
+.panel{display:none}
+.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)
+}
+h2{margin:0 0 10px 0;font-size:16px}
+.hint{margin:0 0 12px 0;color:var(--muted);font-size:12px}
+.row{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.row.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+label{font-size:12px;color:var(--muted)}
+input,select,textarea{
+  background:#0f0f14;border:1px solid var(--line);
+  color:var(--text);padding:10px 10px;border-radius:12px;
+  outline:none;font-size:14px
+}
+textarea{resize:vertical}
+.small{color:var(--muted);font-size:12px;margin-top:6px}
+.actions{flex-direction:row;gap:10px;flex-wrap:wrap}
+button{
+  border:1px solid var(--line);
+  background:#0f0f14;color:var(--text);
+  padding:10px 12px;border-radius:12px;cursor:pointer;font-size:13px
+}
+button.primary{border-color:rgba(45,212,191,.7);background:rgba(45,212,191,.12)}
+button.secondary{opacity:.95}
+button.danger{border-color:rgba(255,90,95,.7);background:rgba(255,90,95,.10)}
+.pre{
+  font-family:var(--mono);
+  background:#0f0f14;border:1px solid var(--line);
+  border-radius:12px;padding:12px;
+  white-space:pre-wrap;min-height:180px
+}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--line);border-radius:999px;padding:8px 10px;
+}
+.chip.active{border-color:rgba(45,212,191,.8);background:rgba(45,212,191,.12)}
+.toggles{display:grid;grid-template-columns:1fr;gap:10px}
+.toggle{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--text)}
+.toggle span{color:var(--text)}
+.workout-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.workout-btn{padding:10px 12px;border-radius:12px}
+.details{line-height:1.4}
+.details h3{margin:0 0 8px 0}
+.details .block{padding:10px;border:1px solid var(--line);border-radius:12px;background:#0f0f14;margin:10px 0}
+.kpis{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:560px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{
+  border:1px solid var(--line);border-radius:12px;background:#0f0f14;
+  padding:12px
+}
+.kpi .k{color:var(--muted);font-size:12px}
+.kpi .v{font-size:18px;margin-top:4px}
+.footer{color:var(--muted);text-align:center;padding:16px 0 22px 0;font-size:12px}
+.recBox{
+  margin-top:10px;
+  border:1px solid rgba(45,212,191,.35);
+  background:rgba(45,212,191,.06);
+  padding:12px;border-radius:12px;white-space:pre-wrap
+}
+.hidden{display:none}
+.file{
+  border:1px solid var(--line);
+  background:#0f0f14;color:var(--text);
+  padding:10px 12px;border-radius:12px;cursor:pointer;font-size:13px;
+  display:inline-flex;align-items:center;gap:8px
+}
+.file input{display:none}

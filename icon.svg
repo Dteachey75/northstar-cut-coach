@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#0c0c0f"/>
+  <circle cx="256" cy="256" r="170" fill="#14141a" stroke="#2dd4bf" stroke-width="16"/>
+  <path d="M256 120 L310 250 L256 230 L202 250 Z" fill="#2dd4bf"/>
+  <path d="M256 392 L202 262 L256 282 L310 262 Z" fill="#2dd4bf" opacity="0.9"/>
+  <text x="256" y="470" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto" font-size="36" fill="#9aa0a6">Cut Coach</text>
+</svg>
